@@ -4,6 +4,8 @@ A messaging app, built for
 [The Odin Project](https://www.theodinproject.com/lessons/nodejs-messaging-app).
 Make an account, set up a profile, and send messages to other people.
 
+![A conversation between two people in the Stoep messaging app](docs/screenshot.jpg)
+
 ## What it does
 
 - **Accounts.** Sign up and log in. The login is a JSON Web Token, kept in
