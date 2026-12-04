@@ -1,0 +1,45 @@
+// The messaging app's models.
+//
+//   User 1 ───< Message >─── 1 User
+//
+// A message has one sender and one recipient. A conversation is not stored:
+// it is every message between the same two people.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  passwordHash String
+  // The profile, which its owner can change.
+  displayName  String
+  bio          String    @default("")
+  color        String    @default("green")
+  createdAt    DateTime
+  // When this user last made a request, for showing who is online.
+  lastSeenAt   DateTime?
+  sent         Message[] @relation("sent")
+  received     Message[] @relation("received")
+}
+
+model Message {
+  id          Int       @id @default(autoincrement())
+  body        String
+  createdAt   DateTime
+  // Set when the recipient opens the conversation.
+  readAt      DateTime?
+  sender      User      @relation("sent", fields: [senderId], references: [id], onDelete: Cascade)
+  senderId    Int
+  recipient   User      @relation("received", fields: [recipientId], references: [id], onDelete: Cascade)
+  recipientId Int
+
+  @@index([senderId, recipientId, id])
+  @@index([recipientId, senderId, id])
+}
